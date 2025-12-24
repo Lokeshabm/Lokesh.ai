@@ -1,0 +1,124 @@
+{
+  "knowledge_base": {
+    "entities": [
+      {
+        "id": "person_1",
+        "type": "Person",
+        "name": "Socrates",
+        "attributes": {
+          "profession": "Philosopher",
+          "era": "Ancient Greece",
+          "known_for": "Socratic method"
+        }
+      },
+      {
+        "id": "person_2",
+        "type": "Person",
+        "name": "Plato",
+        "attributes": {
+          "profession": "Philosopher",
+          "era": "Ancient Greece",
+          "teacher": "Socrates"
+        }
+      },
+      {
+        "id": "concept_1",
+        "type": "Concept",
+        "name": "Mortality",
+        "attributes": {
+          "definition": "Subject to death",
+          "category": "Philosophical concept"
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "id": "rel_1",
+        "subject": "person_1",
+        "predicate": "is_mortal",
+        "object": "concept_1",
+        "confidence": 1.0
+      },
+      {
+        "id": "rel_2",
+        "subject": "person_2",
+        "predicate": "student_of",
+        "object": "person_1",
+        "confidence": 0.95
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule_1",
+        "name": "Syllogism 1",
+        "description": "All men are mortal. Socrates is a man. Therefore Socrates is mortal.",
+        "premises": [
+          "∀x (Man(x) → Mortal(x))",
+          "Man(Socrates)"
+        ],
+        "conclusion": "Mortal(Socrates)",
+        "logic_type": "fol"
+      },
+      {
+        "id": "rule_2",
+        "name": "Modus Ponens",
+        "description": "If P then Q. P is true. Therefore Q is true.",
+        "premises": [
+          "P → Q",
+          "P"
+        ],
+        "conclusion": "Q",
+        "logic_type": "propositional"
+      }
+    ]
+  },
+  "sample_queries": [
+    {
+      "id": "query_1",
+      "text": "Is Socrates mortal?",
+      "logic_type": "fol",
+      "expected_result": true,
+      "explanation": "Based on the rule that all men are mortal and Socrates is a man."
+    },
+    {
+      "id": "query_2",
+      "text": "If it rains then I will stay home. It is raining. Will I stay home?",
+      "logic_type": "propositional",
+      "expected_result": true,
+      "explanation": "This follows the modus ponens rule of inference."
+    },
+    {
+      "id": "query_3",
+      "text": "What is the relationship between Plato and Socrates?",
+      "logic_type": "natural",
+      "expected_result": "student_of",
+        "explanation": "Plato was a student of Socrates."
+    }
+  ],
+  "processing_history": [
+    {
+      "timestamp": "2024-01-15T10:30:00Z",
+      "query": "All humans are mortal. Socrates is human. Is Socrates mortal?",
+      "logic_type": "fol",
+      "processing_time": 1.2,
+      "result": true,
+      "confidence": 0.98
+    },
+    {
+      "timestamp": "2024-01-15T11:45:00Z",
+      "query": "If P then Q. P is true. What about Q?",
+      "logic_type": "propositional",
+      "processing_time": 0.8,
+      "result": "Q is true",
+      "confidence": 1.0
+    }
+  ],
+  "statistics": {
+    "total_queries": 156,
+    "successful_queries": 148,
+    "failed_queries": 8,
+    "average_processing_time": 1.1,
+    "most_used_logic_type": "fol",
+    "last_updated": "2024-01-15T12:00:00Z"
+  }
+}

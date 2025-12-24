@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lokesh.ai - Advanced AI Tool</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <h1>Lokesh.ai</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#interface">Interface</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Welcome to Lokesh.ai</h1>
+                <p>Advanced AI Tool with First-Order Logic Processing</p>
+                <button class="cta-button" onclick="scrollToInterface()">
+                    <i class="fas fa-play"></i> Get Started
+                </button>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-robot"></i>
+            </div>
+        </section>
+
+        <section id="features" class="features">
+            <h2>Core Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-code"></i>
+                    <h3>Python Backend</h3>
+                    <p>Powerful Python processing with advanced AI capabilities</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-project-diagram"></i>
+                    <h3>First-Order Logic</h3>
+                    <p>Advanced logical reasoning and inference engine</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-database"></i>
+                    <h3>JSON Processing</h3>
+                    <p>Efficient data handling and configuration management</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-globe"></i>
+                    <h3>Web Interface</h3>
+                    <p>Modern, responsive HTML5 interface</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="interface" class="interface-section">
+            <h2>AI Interface</h2>
+            <div class="interface-container">
+                <div class="input-section">
+                    <h3>Input Configuration</h3>
+                    <div class="input-group">
+                        <label for="query-input">Enter your query:</label>
+                        <textarea id="query-input" placeholder="Enter your logical query or natural language question..."></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label for="logic-type">Logic Type:</label>
+                        <select id="logic-type">
+                            <option value="fol">First-Order Logic</option>
+                            <option value="propositional">Propositional Logic</option>
+                            <option value="natural">Natural Language</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="config-file">Configuration File:</label>
+                        <input type="file" id="config-file" accept=".json">
+                    </div>
+                    <button class="process-btn" onclick="processQuery()">
+                        <i class="fas fa-cogs"></i> Process Query
+                    </button>
+                </div>
+
+                <div class="output-section">
+                    <h3>Results</h3>
+                    <div class="output-container">
+                        <div class="output-tabs">
+                            <button class="tab-btn active" onclick="switchTab('result')">Result</button>
+                            <button class="tab-btn" onclick="switchTab('logic')">Logic</button>
+                            <button class="tab-btn" onclick="switchTab('json')">JSON</button>
+                        </div>
+                        <div id="result-tab" class="tab-content active">
+                            <div class="result-display" id="result-display">
+                                <p>Results will appear here...</p>
+                            </div>
+                        </div>
+                        <div id="logic-tab" class="tab-content">
+                            <div class="logic-display" id="logic-display">
+                                <pre>Logic representation will appear here...</pre>
+                            </div>
+                        </div>
+                        <div id="json-tab" class="tab-content">
+                            <div class="json-display" id="json-display">
+                                <pre>JSON output will appear here...</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <h2>About Lokesh.ai</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Lokesh.ai is a comprehensive AI tool that combines the power of Python processing, First-Order Logic reasoning, and modern web technologies to deliver intelligent solutions for complex problems.</p>
+                    <div class="tech-stack">
+                        <h3>Technology Stack:</h3>
+                        <ul>
+                            <li><i class="fab fa-python"></i> Python 3.9+</li>
+                            <li><i class="fab fa-html5"></i> HTML5</li>
+                            <li><i class="fas fa-code"></i> First-Order Logic</li>
+                            <li><i class="fas fa-database"></i> JSON</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="about-stats">
+                    <div class="stat">
+                        <h3>100%</h3>
+                        <p>AI Powered</p>
+                    </div>
+                    <div class="stat">
+                        <h3>24/7</h3>
+                        <p>Available</p>
+                    </div>
+                    <div class="stat">
+                        <h3>∞</h3>
+                        <p>Possibilities</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Lokesh.ai</h3>
+                <p>Advanced AI Tool for intelligent processing</p>
+            </div>
+            <div class="footer-section">
+                <h3>Technologies</h3>
+                <ul>
+                    <li>Python</li>
+                    <li>HTML5</li>
+                    <li>FOL</li>
+                    <li>JSON</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Lokesh.ai. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="static/script.js"></script>
+</body>
+</html>

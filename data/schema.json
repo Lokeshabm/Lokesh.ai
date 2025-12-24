@@ -1,0 +1,175 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Lokesh.ai Configuration Schema",
+  "description": "Schema for validating Lokesh.ai configuration files",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Name of the AI tool"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Version number in semantic versioning format"
+    },
+    "description": {
+      "type": "string",
+      "description": "Brief description of the tool"
+    },
+    "author": {
+      "type": "string",
+      "description": "Author name"
+    },
+    "engine": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": ["name", "version", "capabilities"]
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "defaultLogicType": {
+          "type": "string",
+          "enum": ["fol", "propositional", "natural"]
+        },
+        "maxProcessingTime": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 300
+        },
+        "enableCache": {
+          "type": "boolean"
+        },
+        "logLevel": {
+          "type": "string",
+          "enum": ["debug", "info", "warn", "error"]
+        },
+        "autoSave": {
+          "type": "boolean"
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"]
+        }
+      },
+      "required": ["defaultLogicType", "maxProcessingTime", "enableCache", "logLevel"]
+    },
+    "logicTypes": {
+      "type": "object",
+      "patternProperties": {
+        "^(fol|propositional|natural)$": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "features": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": ["name", "description", "features"]
+        }
+      }
+    },
+    "api": {
+      "type": "object",
+      "properties": {
+        "endpoints": {
+          "type": "object",
+          "properties": {
+            "process": {
+              "type": "string",
+              "pattern": "^/api/"
+            },
+            "validate": {
+              "type": "string",
+              "pattern": "^/api/"
+            },
+            "inference": {
+              "type": "string",
+              "pattern": "^/api/"
+            },
+            "config": {
+              "type": "string",
+              "pattern": "^/api/"
+            }
+          },
+          "required": ["process", "validate", "inference", "config"]
+        },
+        "timeout": {
+          "type": "integer",
+          "minimum": 1000
+        },
+        "retries": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        }
+      },
+      "required": ["endpoints", "timeout", "retries"]
+    },
+    "database": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["json", "sqlite", "mysql"]
+        },
+        "path": {
+          "type": "string"
+        },
+        "backup": {
+          "type": "boolean"
+        },
+        "compression": {
+          "type": "boolean"
+        }
+      },
+      "required": ["type", "path"]
+    },
+    "ui": {
+      "type": "object",
+      "properties": {
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"]
+        },
+        "language": {
+          "type": "string",
+          "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+        },
+        "animations": {
+          "type": "boolean"
+        },
+        "notifications": {
+          "type": "boolean"
+        },
+        "autoSave": {
+          "type": "boolean"
+        }
+      },
+      "required": ["theme", "language"]
+    }
+  },
+  "required": ["name", "version", "description", "engine", "settings", "logicTypes"]
+}

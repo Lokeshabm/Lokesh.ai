@@ -1,0 +1,83 @@
+{
+  "name": "Lokesh.ai",
+  "version": "1.0.0",
+  "description": "Advanced AI Tool with First-Order Logic Processing",
+  "author": "Lokesh",
+  "engine": {
+    "name": "Lokesh.ai Engine",
+    "version": "1.0.0",
+    "capabilities": [
+      "First-Order Logic Processing",
+      "Natural Language Processing",
+      "Propositional Logic",
+      "JSON Data Handling",
+      "Inference Engine"
+    ]
+  },
+  "settings": {
+    "defaultLogicType": "fol",
+    "maxProcessingTime": 30,
+    "enableCache": true,
+    "logLevel": "info",
+    "autoSave": true,
+    "theme": "light"
+  },
+  "logicTypes": {
+    "fol": {
+      "name": "First-Order Logic",
+      "description": "Advanced logical reasoning with quantifiers and predicates",
+      "features": [
+        "Universal Quantifier (∀)",
+        "Existential Quantifier (∃)",
+        "Predicates",
+        "Variables",
+        "Constants",
+        "Functions"
+      ]
+    },
+    "propositional": {
+      "name": "Propositional Logic",
+      "description": "Basic logical operations with truth values",
+      "features": [
+        "AND (∧)",
+        "OR (∨)",
+        "NOT (¬)",
+        "IMPLIES (→)",
+        "IFF (↔)"
+      ]
+    },
+    "natural": {
+      "name": "Natural Language",
+      "description": "Process natural language queries",
+      "features": [
+        "Entity Recognition",
+        "Sentiment Analysis",
+        "Intent Detection",
+        "Context Understanding"
+      ]
+    }
+  },
+  "api": {
+    "endpoints": {
+      "process": "/api/process",
+      "validate": "/api/validate",
+      "inference": "/api/inference",
+      "config": "/api/config"
+    },
+    "timeout": 30000,
+    "retries": 3
+  },
+  "database": {
+    "type": "json",
+    "path": "data/database.json",
+    "backup": true,
+    "compression": true
+  },
+  "ui": {
+    "theme": "light",
+    "language": "en",
+    "animations": true,
+    "notifications": true,
+    "autoSave": true
+  }
+}
